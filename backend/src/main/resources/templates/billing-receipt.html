@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Parking Bill Receipt</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            background-color: #ffffff;
+            margin: 0 auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            padding: 30px;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            color: #333;
+            margin: 0;
+            font-size: 24px;
+        }
+        .header p {
+            color: #777;
+            margin: 5px 0 0;
+            font-size: 14px;
+        }
+        .details {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        .details td {
+            padding: 8px 0;
+            color: #555;
+            font-size: 15px;
+        }
+        .details td strong {
+            color: #333;
+        }
+        .amount-section {
+            background-color: #f9fdfa;
+            border-left: 5px solid #0056b3;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .amount-section p {
+            margin: 0;
+            font-size: 18px;
+            color: #333;
+        }
+        .amount-section .total {
+            font-size: 28px;
+            font-weight: bold;
+            color: #0056b3;
+            margin-top: 5px;
+        }
+        .footer {
+            text-align: center;
+            font-size: 13px;
+            color: #888;
+            border-top: 1px solid #f0f0f0;
+            padding-top: 20px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚗 Vehicle Access Guard</h1>
+            <p>Parking Billing Receipt</p>
+        </div>
+        
+        <p>Dear <strong th:text="${receipt.ownerName}">Customer</strong>,</p>
+        <p>Thank you for using our parking facility. Here are the details of your recent session:</p>
+
+        <table class="details">
+            <tr>
+                <td><strong>Vehicle Number:</strong></td>
+                <td th:text="${receipt.vehicleNumber}">MH-12-AB-1234</td>
+            </tr>
+            <tr>
+                <td><strong>Vehicle Type:</strong></td>
+                <td th:text="${receipt.vehicleType}">Car</td>
+            </tr>
+            <tr>
+                <td><strong>Entry Time:</strong></td>
+                <td th:text="${#temporals.format(receipt.entryTime, 'dd MMM yyyy, hh:mm a')}">01 Jan 2026, 10:00 AM</td>
+            </tr>
+            <tr>
+                <td><strong>Exit Time:</strong></td>
+                <td th:text="${#temporals.format(receipt.exitTime, 'dd MMM yyyy, hh:mm a')}">01 Jan 2026, 12:00 PM</td>
+            </tr>
+            <tr>
+                <td><strong>Duration:</strong></td>
+                <td th:text="${receipt.durationMinutes + ' minutes'}">120 minutes</td>
+            </tr>
+        </table>
+
+        <div class="amount-section">
+            <p>Total Amount Charged</p>
+            <div class="total" th:text="'₹ ' + ${#numbers.formatDecimal(receipt.amountCharged, 1, 2)}">₹ 50.00</div>
+        </div>
+
+        <div class="footer">
+            <p>This is an automatically generated receipt. Please do not reply to this email.</p>
+            <p>&copy; 2026 Vehicle Access Guard System</p>
+        </div>
+    </div>
+</body>
+</html>
